@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NVIDIA for Free — keys, courses, demos</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --panel-2:#161a20; --line:#242a33;
+    --fg:#e7ecf3; --muted:#9aa5b4; --acc:#76b900; --acc-soft:#76b9001f;
+    --warn:#e0a33e; --warn-soft:#e0a33e1f; --link:#7ab8ff;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7f8fa; --panel:#ffffff; --panel-2:#f0f2f5; --line:#e2e6ec;
+      --fg:#12161c; --muted:#5b6674; --acc:#4d7c00; --acc-soft:#76b90012;
+      --warn:#9a6412; --warn-soft:#e0a33e1f; --link:#0b64c9;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--acc-soft),transparent)}
+  header .wrap{padding:44px 24px 34px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+  h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);max-width:70ch;margin:0}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .fact{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}
+  .fact b{color:var(--fg);font-weight:600}
+
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px}
+  nav a:hover{color:var(--fg);background:var(--panel-2)}
+
+  main{padding:38px 0 80px}
+  section{margin-bottom:54px;scroll-margin-top:64px}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:26px 0 10px;color:var(--fg)}
+  .lead{color:var(--muted);margin:0 0 18px;max-width:78ch}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .panel + .panel{margin-top:14px}
+
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:10px 0}
+  code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;word-break:break-word}
+  pre{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0 0}
+  pre code{background:none;border:0;padding:0}
+
+  .note{border-left:3px solid var(--acc);background:var(--acc-soft);padding:12px 16px;border-radius:0 8px 8px 0;color:var(--fg);font-size:14px;margin:16px 0}
+  .note.warn{border-color:var(--warn);background:var(--warn-soft)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--panel-2)}
+  td a{color:var(--link);text-decoration:none;word-break:break-word}
+  td a:hover{text-decoration:underline}
+  .dur{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .tag.soon{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+  .tag.free{color:var(--acc);border-color:var(--acc)}
+  .tag.host{color:var(--link);border-color:var(--link)}
+
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+  input[type=search]{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:10px 13px;font-size:14px;outline:none}
+  input[type=search]:focus{border-color:var(--acc)}
+  .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .card h4{margin:0 0 6px;font-size:15px}
+  .card p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+  .card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+  .card a{color:var(--link);text-decoration:none;font-size:13.5px;word-break:break-word}
+  .card a:hover{text-decoration:underline}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Cost-free playbook</div>
+    <h1>NVIDIA ecosystem without spending money</h1>
+    <p class="sub">Hosted inference, free GPU labs, every free self-paced course, and which demos you can actually click today. Links verified against NVIDIA’s own catalog APIs, not blog posts.</p>
+    <div class="facts">
+      <div class="fact">Your GPU: <b>RTX 4070 Laptop · 8 GB</b></div>
+      <div class="fact">Driver <b>616.56</b> · CUDA <b>13.4</b></div>
+      <div class="fact">Free since 2026: <b>Omniverse + Isaac Sim</b></div>
+      <div class="fact">Card required for signup: <b>no</b></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#key">1 · API key</a>
+    <a href="#whats-free">2 · What’s free</a>
+    <a href="#courses">3 · All 20 free courses</a>
+    <a href="#demos">4 · Demos</a>
+    <a href="#colab">5 · Colab / Kaggle</a>
+    <a href="#local">6 · Local 8 GB</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1 -->
+  <section id="key">
+    <h2>1 · Getting an NVIDIA API key</h2>
+    <p class="lead">Free, no card. Needs your email and a one-time code — nobody can create it for you. 5 minutes.</p>
+    <div class="panel">
+      <ol class="steps">
+        <li>Open <a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a> → <b>Log In</b> → create NVIDIA account (email + password).</li>
+        <li>Verify with the code NVIDIA mails you. No key works before verification.</li>
+        <li>Signup auto-joins the free <b>NVIDIA Developer Program</b>.</li>
+        <li>Open any model page → <b>Get API Key</b>. Key starts <code>nvapi-</code>.</li>
+        <li>Test it — key read from an env var, never printed:</li>
+      </ol>
+<pre><code>import os, urllib.request
+key = os.environ["NVIDIA_API_KEY"]
+req = urllib.request.Request(
+    "https://integrate.api.nvidia.com/v1/models",
+    headers={"Authorization": "Bearer " + key})
+print(urllib.request.urlopen(req, timeout=30).read(300))</code></pre>
+    </div>
+    <div class="note"><b>Limits:</b> up to 40 requests/min for most models, no per-token billing, no published daily cap. Prototyping / research / dev / test only — production needs NVIDIA AI Enterprise. Inputs and outputs are logged.</div>
+    <div class="note warn"><b>Dead advice:</b> “1,000 free inference credits (5,000 on request)” is outdated. Aggregator blogs still repeat it. Current model is rate limits, no credit bucket.</div>
+    <p class="lead" style="margin-top:14px">Endpoint is OpenAI-compatible: <code>base_url="https://integrate.api.nvidia.com/v1"</code>, model id copied from any catalog page.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="whats-free">
+    <h2>2 · What is genuinely free</h2>
+    <div class="panel" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Surface</th><th>What you get at $0</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a></td><td>Hosted NIM endpoints for 100+ models, OpenAI-compatible, rate-limited, demo playground on every model page</td></tr>
+          <tr><td><a href="https://catalog.ngc.nvidia.com" target="_blank" rel="noopener">NGC catalog</a></td><td>Free account, free container pulls: CUDA, TensorRT, Triton, NIM</td></tr>
+          <tr><td><a href="https://www.nvidia.com/en-us/launchpad/" target="_blank" rel="noopener">LaunchPad</a></td><td>Free hosted labs on real H100 / L40S / T4 GPUs, browser + Jupyter only, short-term access, request-gated</td></tr>
+          <tr><td><a href="https://brev.nvidia.com/" target="_blank" rel="noopener">Brev</a></td><td>Launchables free to browse and deploy; GPU hours are paid. Free credits only via Inception or Academic Grant</td></tr>
+          <tr><td>NIM self-host</td><td>Free for dev/test on up to 16 GPUs while Developer Program membership is active</td></tr>
+          <tr><td><a href="https://www.nvidia.com/en-us/deep-learning-ai/solutions/data-science/workbench/" target="_blank" rel="noopener">AI Workbench</a></td><td>Free desktop app, Windows 11 + WSL2, ~40 GB disk, one-click project templates</td></tr>
+          <tr><td>Omniverse / Isaac Sim</td><td>Free for development, production and redistribution since May 2026 (community support only)</td></tr>
+          <tr><td><a href="https://learn.nvidia.com/" target="_blank" rel="noopener">DLI</a></td><td>~20 free self-paced courses at any time; hosted GPU lab included while enrolled</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Pay only for: production NIM / Omniverse enterprise support, certification exams, instructor-led workshops. Nothing else in this document.</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="courses">
+    <h2>3 · All free self-paced courses</h2>
+    <p class="lead">Source: <code>base.manager.learn.nvidia.com/api/search/catalog/?price=free</code> — 20 results at time of writing. Each row links to its course detail page.</p>
+
+    <div class="tools">
+      <input id="q" type="search" placeholder="Filter courses — try “omniverse”, “agent”, “8h”…">
+      <span class="count" id="count">20 courses</span>
+    </div>
+
+    <div class="panel" style="overflow-x:auto">
+      <table id="courses-tbl">
+        <thead><tr><th>Course</th><th>Time</th><th>Lab</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr data-k="agentic ai explained llm general interest">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-FX-39+V1" target="_blank" rel="noopener">Agentic AI Explained</a></td>
+            <td class="dur">1 h</td><td><span class="tag">no lab</span></td><td>General interest, no coding</td>
+          </tr>
+          <tr data-k="securing agents nemoclaw openshell agentic llm">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-FX-43+V1" target="_blank" rel="noopener">Securing Agents With NemoClaw and OpenShell</a></td>
+            <td class="dur">4 h</td><td><span class="tag host">hosted VM</span></td><td>Intermediate, hands-on</td>
+          </tr>
+          <tr data-k="open model playbook nemotron production llm a100">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-31+V1" target="_blank" rel="noopener">The Open Model Playbook: Customizing Nemotron for Production</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">A100</span></td><td>Intermediate</td>
+          </tr>
+          <tr data-k="prompt engineering llm beginner 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-11+V1" target="_blank" rel="noopener">Building LLM Applications With Prompt Engineering</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">hosted VM</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="diffusion models generative ai a10 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-08+V1" target="_blank" rel="noopener">Generative AI With Diffusion Models</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">A10</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="conversational ai applications a10 9h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-06+V2" target="_blank" rel="noopener">Building Conversational AI Applications</a></td>
+            <td class="dur">9 h</td><td><span class="tag host">A10</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="omniverse intro graphics simulation 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-11+V1" target="_blank" rel="noopener">An Introduction to Developing With NVIDIA Omniverse</a></td>
+            <td class="dur">2 h</td><td><span class="tag">no lab</span></td><td>Graphics &amp; simulation</td>
+          </tr>
+          <tr data-k="openusd fundamentals omniverse 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-15+V1" target="_blank" rel="noopener">Fundamentals of Working With OpenUSD</a></td>
+            <td class="dur">2 h</td><td><span class="tag">no lab</span></td><td>Beginner</td>
+          </tr>
+          <tr data-k="omniverse extension python 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-16+V1" target="_blank" rel="noopener">Creating an Omniverse Extension With Python</a></td>
+            <td class="dur">2 h</td><td><span class="tag host">hosted VM</span></td><td>Beginner</td>
+          </tr>
+          <tr data-k="omniverse kit digital twins 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-13+V1" target="_blank" rel="noopener">Extend Omniverse Kit Applications for Building Digital Twins</a></td>
+            <td class="dur">2 h</td><td><span class="tag">no lab</span></td><td>Beginner</td>
+          </tr>
+          <tr data-k="openusd foundations applied simulation physical ai 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-55+V1" target="_blank" rel="noopener">Learn OpenUSD: Foundations to Applied Concepts</a></td>
+            <td class="dur">8 h</td><td><span class="tag">no lab</span></td><td>Beginner, full track</td>
+          </tr>
+          <tr data-k="material generation omniverse dgx cloud 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-53+V1" target="_blank" rel="noopener">Building AI-Powered Material Generation for Omniverse With DGX Cloud</a></td>
+            <td class="dur">2 h</td><td><span class="tag">no lab</span></td><td>Intermediate</td>
+          </tr>
+          <tr data-k="autonomous robots beginner 1h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-35+V1" target="_blank" rel="noopener">A Beginner’s Guide to Autonomous Robots</a></td>
+            <td class="dur">1 h</td><td><span class="tag">no lab</span></td><td>General interest</td>
+          </tr>
+          <tr data-k="mobilitygen motion data robotics 1.5h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-37+V1" target="_blank" rel="noopener">Generating High-Quality Motion Data for Robotics With MobilityGen</a></td>
+            <td class="dur">1.5 h</td><td><span class="tag">no lab</span></td><td>Intermediate</td>
+          </tr>
+          <tr data-k="software in the loop testing isaac sim ros 2h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-OV-39+V1" target="_blank" rel="noopener">Software-in-the-Loop Testing for Robots With OpenUSD, Isaac Sim, and ROS</a></td>
+            <td class="dur">2 h</td><td><span class="tag">no lab</span></td><td>Intermediate</td>
+          </tr>
+          <tr data-k="accelerated data science t4 8h cudf">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-DS-02+V2" target="_blank" rel="noopener">Fundamentals of Accelerated Data Science</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">4× T4</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="data science workflow t4 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-DS-04+V1" target="_blank" rel="noopener">Enhancing Data Science Outcomes With Efficient Workflow</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">4× T4</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="computer vision industrial inspection t4 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-MF-01+V2" target="_blank" rel="noopener">Computer Vision for Industrial Inspection</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">T4</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="data parallelism multiple gpus 4x t4 8h">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-MG-01+V3" target="_blank" rel="noopener">Data Parallelism: How to Train Deep Learning Models on Multiple GPUs</a></td>
+            <td class="dur">8 h</td><td><span class="tag host">4× T4</span></td><td><span class="tag soon">leaving soon</span> certificate</td>
+          </tr>
+          <tr data-k="introduction to networking free">
+            <td><a href="https://learn.nvidia.com/courses/course-detail?course_id=course-v1:EDU+EDU-F-NT-00+V1" target="_blank" rel="noopener">Introduction to Networking</a></td>
+            <td class="dur">—</td><td><span class="tag">no lab</span></td><td>Free EDU course</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn"><b>“Leaving soon”</b> courses flip to $90 when NVIDIA retires them — start those first. Hosted-lab rows means NVIDIA supplies the GPU in the browser; you can begin today with no setup.</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="demos">
+    <h2>4 · Demos you can click right now</h2>
+    <p class="lead">Every AI Blueprint has a hosted playground with sample data — faster than cloning. Source lives at <a href="https://github.com/NVIDIA-AI-Blueprints" target="_blank" rel="noopener">github.com/NVIDIA-AI-Blueprints</a> (38 repos, Apache-2.0) for those who want to modify.</p>
+    <div class="panel" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Demo</th><th>What it does</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr><td>Video Search &amp; Summarization</td><td>Ask questions about long video, get timestamped answers</td><td><a href="https://build.nvidia.com/nvidia/video-search-and-summarization" target="_blank" rel="noopener">build.nvidia.com/nvidia/video-search-and-summarization</a></td></tr>
+          <tr><td>Enterprise RAG</td><td>Document Q&amp;A with citation-backed retrieval</td><td><a href="https://build.nvidia.com/nvidia/build-an-enterprise-rag-pipeline" target="_blank" rel="noopener">build.nvidia.com/nvidia/build-an-enterprise-rag-pipeline</a></td></tr>
+          <tr><td>cuOpt</td><td>Route optimisation / vehicle routing solver</td><td><a href="https://build.nvidia.com/nvidia/nvidia-cuopt" target="_blank" rel="noopener">build.nvidia.com/nvidia/nvidia-cuopt</a></td></tr>
+          <tr><td>Deep Researcher</td><td>Multi-step web research agent with report output</td><td><a href="https://build.nvidia.com/nvidia/deep-researcher-agent" target="_blank" rel="noopener">build.nvidia.com/nvidia/deep-researcher-agent</a></td></tr>
+          <tr><td>PDF to Podcast</td><td>Document → audio show with two hosts</td><td><a href="https://build.nvidia.com/nvidia/pdf-to-podcast" target="_blank" rel="noopener">build.nvidia.com/nvidia/pdf-to-podcast</a></td></tr>
+          <tr><td>Full model playground</td><td>Any catalog model — chat, vision, code, embeddings</td><td><a href="https://build.nvidia.com/" target="_blank" rel="noopener">build.nvidia.com</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Playgrounds run on NVIDIA-hosted inference. No model download, no container, no local GPU use — only your API key.</div>
+  </section>
+
+  <!-- 5 -->
+  <section id="colab">
+    <h2>5 · Colab / Kaggle reality check</h2>
+    <p class="lead">Checked all 38 blueprint repos: <b>zero</b> “Open in Colab” badges. Kaggle carries no official NVIDIA blueprint notebooks — only community ones. Blueprint repos ship Docker/Kubernetes apps; their notebooks are deploy orchestrators (<code>docker</code>, <code>localhost</code>, <code>nvidia-smi</code>) that free Colab T4 cannot run.</p>
+
+    <h3>These do open and run from Colab</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>NeMo Agent Toolkit <span class="tag free">Colab-ready</span></h4>
+        <p>NVIDIA explicitly supports Colab for these. Agentic workflows, tools, evaluation.</p>
+        <ul>
+          <li><a href="https://colab.research.google.com/github/NVIDIA/NeMo-Agent-Toolkit/blob/develop/examples/notebooks/hello_world.ipynb" target="_blank" rel="noopener">hello_world.ipynb</a></li>
+          <li><a href="https://colab.research.google.com/github/NVIDIA/NeMo-Agent-Toolkit/blob/develop/examples/notebooks/getting_started_with_nat.ipynb" target="_blank" rel="noopener">getting_started_with_nat.ipynb</a></li>
+          <li><a href="https://colab.research.google.com/github/NVIDIA/NeMo-Agent-Toolkit/blob/develop/examples/notebooks/multi_agent_orchestration.ipynb" target="_blank" rel="noopener">multi_agent_orchestration.ipynb</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Deep Researcher blueprint</h4>
+        <p>Only blueprint set that calls hosted NIM (<code>integrate.api.nvidia.com</code>). Needs API key; Docker steps optional.</p>
+        <ul>
+          <li><a href="https://colab.research.google.com/github/NVIDIA-AI-Blueprints/deep-researcher-agent/blob/develop/docs/notebooks/0_Getting_Started_with_Deep_Researcher_Agent.ipynb" target="_blank" rel="noopener">0 · Getting started</a></li>
+          <li><a href="https://colab.research.google.com/github/NVIDIA-AI-Blueprints/deep-researcher-agent/blob/develop/docs/notebooks/1_Deep_Researcher_Web_Search.ipynb" target="_blank" rel="noopener">1 · Web search</a></li>
+          <li><a href="https://colab.research.google.com/github/NVIDIA-AI-Blueprints/deep-researcher-agent/blob/develop/docs/notebooks/2_Deep_Researcher_Customization.ipynb" target="_blank" rel="noopener">2 · Customization</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>RAG blueprint notebook</h4>
+        <p>LangChain retriever against NeMo Retriever NIM. Opens clean; endpoint config needed.</p>
+        <ul>
+          <li><a href="https://colab.research.google.com/github/NVIDIA-AI-Blueprints/rag/blob/main/notebooks/langchain_nvidia_retriever.ipynb" target="_blank" rel="noopener">langchain_nvidia_retriever.ipynb</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Other runnable notebooks</h4>
+        <p>GPU runtime required for Cosmos; cuDF notebook needs T4.</p>
+        <ul>
+          <li><a href="https://colab.research.google.com/github/nvidia/Cosmos-Tokenizer/blob/main/notebook/Video_Tokenization.ipynb" target="_blank" rel="noopener">Cosmos Tokenizer · video tokenization</a></li>
+          <li><a href="https://colab.research.google.com/github/NVIDIA-AI-Blueprints/financial-fraud-detection/blob/main/notebooks/financial-fraud-usage-np.ipynb" target="_blank" rel="noopener">Financial fraud · cuDF</a></li>
+          <li><a href="https://colab.research.google.com/github/torkian/nvidia-nim-workshop/blob/main/notebook.ipynb" target="_blank" rel="noopener">NIM workshop (community, no GPU needed)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Kaggle — community only</h3>
+    <p class="lead" style="margin-bottom:10px">No official blueprint notebooks. These use NIM with a key stored in Kaggle Secrets:</p>
+    <ul style="color:var(--muted);font-size:14px;margin:0;padding-left:20px">
+      <li><a href="https://www.kaggle.com/code/usharengaraju/aimo3-nvidia-nim" target="_blank" rel="noopener">kaggle.com/code/usharengaraju/aimo3-nvidia-nim</a></li>
+      <li><a href="https://www.kaggle.com/code/prudhvi143413s/nvidia-nim-image-generator" target="_blank" rel="noopener">kaggle.com/code/prudhvi143413s/nvidia-nim-image-generator</a></li>
+      <li><a href="https://www.kaggle.com/code/antonysamuel/evals-testing-rag" target="_blank" rel="noopener">kaggle.com/code/antonysamuel/evals-testing-rag</a></li>
+    </ul>
+
+    <h3>Open any GitHub notebook in Colab</h3>
+    <p class="lead" style="margin-bottom:6px">Pattern — branch matters, <code>main</code> fails on <code>develop</code> repos:</p>
+<pre><code>https://colab.research.google.com/github/&lt;owner&gt;/&lt;repo&gt;/blob/&lt;branch&gt;/&lt;path&gt;.ipynb</code></pre>
+  </section>
+
+  <!-- 6 -->
+  <section id="local">
+    <h2>6 · What your 8 GB card can actually run</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Fits</th><th>Does not fit</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>7–8B models, 4-bit quantized · Parakeet ASR · small VLMs · NIM containers for small models · Whisper · YOLO variants</td>
+            <td>70B anything · multi-service blueprints (VSS, warehouse, RAG stack) · Nemotron 550B · local training beyond LoRA on tiny models</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">For the big blueprints use the hosted playground or LaunchPad. Keep the 4070 for iteration and for anything that fits in ~6 GB of usable VRAM.</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Compiled from NVIDIA’s own catalog API (<code>base.manager.learn.nvidia.com</code>, <code>price=free</code> filter), <code>nvidia-smi</code> on this machine, and link checks against build.nvidia.com, NGC, LaunchPad, learn.nvidia.com and the NVIDIA-AI-Blueprints org. Prices and free tiers change — re-check before promising someone a cost.
+  </div>
+</footer>
+
+<script>
+  const q = document.getElementById('q');
+  const rows = [...document.querySelectorAll('#courses-tbl tbody tr')];
+  const count = document.getElementById('count');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(r => {
+      const hit = !v || (r.dataset.k + ' ' + r.innerText.toLowerCase()).includes(v);
+      r.classList.toggle('hide', !hit);
+      if (hit) n++;
+    });
+    count.textContent = n + (n === 1 ? ' course' : ' courses');
+  });
+</script>
+</body>
+</html>
